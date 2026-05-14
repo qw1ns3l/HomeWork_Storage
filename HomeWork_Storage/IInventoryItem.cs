@@ -4,16 +4,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HomeWork_Storage
+namespace HomeWork_Storage.Models;
+
+public interface IInventoryItem
 {
-    public interface IInventoryItem
-    {
-        string Name { get; }
+    string Name { get; }
 
-        decimal Price { get; }
+    decimal Price { get; }
 
-        int Quantity { get; set; }
+    int Quantity { get; set; }
 
-        CategoryInfo Category { get; }
-    }
+    CategoryInfo Category { get; }
 }

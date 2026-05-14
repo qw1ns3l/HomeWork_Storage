@@ -4,33 +4,27 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HomeWork_Storage
+namespace HomeWork_Storage.Models;
+
+
+// readonly struct уместен здесь, потому что: Имеет семантику значения, а не объекта.
+// Не требует наследования. Неизменяемость повышает безопасность.
+// Хранится эффективнее в памяти.
+
+public readonly struct CategoryInfo
 {
-    /*
-     Структура уместна здесь потому что:
-     1 CategoryInfo — маленький объект данных
-     2 категория не должна изменяться после создания
-     3 не требуется наследование
-     4 структуры хорошо подходят для значимых immutable-данных
-    */
+    public string Name { get; }
 
-    public readonly struct CategoryInfo
+    public string Code { get; }
+
+    public CategoryInfo(string name, string code)
     {
-        public string Name { get; }
+        Name = name;
+        Code = code;
+    }
 
-        public string Code { get; }
-
-        public CategoryInfo(
-            string name,
-            string code)
-        {
-            Name = name;
-            Code = code;
-        }
-
-        public override string ToString()
-        {
-            return $"{Name} ({Code})";
-        }
+    public override string ToString()
+    {
+        return $"{Name} ({Code})";
     }
 }

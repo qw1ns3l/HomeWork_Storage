@@ -4,55 +4,49 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HomeWork_Storage
+namespace HomeWork_Storage.Models;
+
+public class HardwarePart : IInventoryItem
 {
-    public class HardwarePart : IInventoryItem
+    public string Name { get; }
+
+    public decimal Price { get; }
+
+    public int Quantity { get; set; }
+
+    public CategoryInfo Category { get; }
+
+    public string Manufacturer { get; }
+
+    public HardwarePart(
+        string name,
+        decimal price,
+        int quantity,
+        string manufacturer)
     {
-        public string Name { get; }
-
-        public decimal Price { get; }
-
-        public int Quantity { get; set; }
-
-        public CategoryInfo Category { get; }
-
-        public string Manufacturer { get; }
-
-        public HardwarePart(
-            string name,
-            decimal price,
-            int quantity,
-            CategoryInfo category,
-            string manufacturer)
+        if (string.IsNullOrWhiteSpace(name))
         {
-            if (string.IsNullOrWhiteSpace(name))
-            {
-                Console.WriteLine(
-                    "Ошибка: название пустое.");
-                return;
-            }
-
-            if (price < 0 || quantity < 0)
-            {
-                Console.WriteLine(
-                    "Ошибка: отрицательные значения.");
-                return;
-            }
-
-            Name = name;
-            Price = price;
-            Quantity = quantity;
-            Category = category;
-            Manufacturer = manufacturer;
+            Console.WriteLine("Ошибка: название детали пустое.");
+            return;
         }
 
-        public override string ToString()
+        if (price < 0)
         {
-            return $"Деталь: {Name}\n" +
-                   $"Производитель: {Manufacturer}\n" +
-                   $"Цена: {Price}\n" +
-                   $"Количество: {Quantity}\n" +
-                   $"Категория: {Category}";
+            Console.WriteLine("Ошибка: цена не может быть отрицательной.");
+            return;
         }
+
+        if (quantity < 0)
+        {
+            Console.WriteLine("Ошибка: количество не может быть отрицательным.");
+            return;
+        }
+
+        Name = name;
+        Price = price;
+        Quantity = quantity;
+        Manufacturer = manufacturer;
+
+        Category = new CategoryInfo("Hardware", "HARD");
     }
 }
